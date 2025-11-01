@@ -1,0 +1,273 @@
+/*
+  styles.css – Base layout and responsive design for Simple Todo App
+  ---------------------------------------------------------------
+  This stylesheet defines CSS custom properties, a global reset, layout
+  primitives, component styles and responsive tweaks. All classes are
+  referenced from `index.html` and the JavaScript logic (e.g. adding the
+  `.completed` class to a task item).
+*/
+
+/* ------------------------------------------------------------------
+   1. CSS Custom Properties (variables)
+   ------------------------------------------------------------------ */
+:root {
+  /* Colors */
+  --color-primary: #2c7be5;            /* main accent */
+  --color-primary-dark: #1a5bb8;       /* hover/active accent */
+  --color-bg: #f5f7fa;                 /* page background */
+  --color-surface: #ffffff;           /* cards, containers */
+  --color-text: #333333;              /* default text */
+  --color-muted: #777777;             /* secondary text */
+  --color-success: #28a745;           /* completed tasks */
+  --color-danger: #dc3545;            /* delete icon */
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Font sizes */
+  --font-size-base: 1rem;   /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.5rem;   /* 24px */
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+/* ------------------------------------------------------------------
+   2. Global Reset & Box‑model
+   ------------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------
+   3. Base Typography & Page Layout
+   ------------------------------------------------------------------ */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+}
+
+header h1 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------------
+   4. Container (optional wrapper for future use)
+   ------------------------------------------------------------------ */
+.container {
+  max-width: 800px;
+  width: 100%;
+  background: var(--color-surface);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------------------------------------
+   5. Input Area
+   ------------------------------------------------------------------ */
+.task-input {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.task-input input {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.task-input input:focus {
+  border-color: var(--color-primary);
+}
+
+.task-input button {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.task-input button:hover {
+  background: var(--color-primary-dark);
+}
+
+/* ------------------------------------------------------------------
+   6. Task List & Items
+   ------------------------------------------------------------------ */
+.task-list {
+  list-style: none;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-surface);
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.task-item:hover {
+  background: #f0f8ff;
+}
+
+.task-item .text {
+  flex: 1;
+  margin-right: var(--spacing-sm);
+  word-break: break-word;
+}
+
+.task-item.completed .text {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: var(--color-muted);
+}
+
+.task-item .actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.task-item .actions button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: var(--spacing-xs);
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+
+.task-item .actions button:hover {
+  color: var(--color-primary);
+}
+
+/* Editing mode – replace the text span with an input */
+.task-item.editing .text {
+  display: none;
+}
+
+.task-item.editing input.edit-input {
+  flex: 1;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-base);
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+}
+
+/* ------------------------------------------------------------------
+   7. Footer – Filters & Counter
+   ------------------------------------------------------------------ */
+.filters {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.filters button {
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filters button:hover,
+.filters button:focus {
+  background: var(--color-primary);
+  color: #fff;
+  outline: none;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.task-count {
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-muted);
+}
+
+.shortcut-hint {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  margin-top: var(--spacing-md);
+}
+
+/* ------------------------------------------------------------------
+   8. Responsive Adjustments
+   ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  body {
+    padding: var(--spacing-md);
+  }
+
+  header h1 {
+    font-size: var(--font-size-lg);
+  }
+
+  .task-input {
+    flex-direction: column;
+  }
+
+  .task-input input,
+  .task-input button {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .task-input button {
+    margin-bottom: 0;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-item .actions {
+    margin-top: var(--spacing-xs);
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

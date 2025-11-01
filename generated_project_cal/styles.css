@@ -1,0 +1,152 @@
+/*
+ * Calculator UI Styles
+ * -------------------------------------------------
+ * Root variables – colors, spacing, and typography.
+ */
+:root {
+    /* Colors */
+    --bg-color: #f5f5f5;
+    --calc-bg: #ffffff;
+    --display-bg: #eaeaea;
+    --btn-bg: #e0e0e0;
+    --btn-bg-operator: #ff9500;
+    --btn-bg-equals: #34c759;
+    --btn-bg-clear: #ff3b30;
+    --btn-text-color: #000000;
+    --btn-text-color-operator: #ffffff;
+    --btn-text-color-equals: #ffffff;
+    --btn-text-color-clear: #ffffff;
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-size-display: 2.5rem;
+    --font-size-btn: 1.5rem;
+
+    /* Spacing */
+    --spacing: 0.5rem;
+    --calc-max-width: 400px;
+    --calc-border-radius: 0.75rem;
+    --btn-border-radius: 0.5rem;
+}
+
+/* -------------------------------------------------
+ * Global layout – center calculator vertically & horizontally.
+ */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-color);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* -------------------------------------------------
+ * Calculator container
+ */
+.calculator {
+    background: var(--calc-bg);
+    max-width: var(--calc-max-width);
+    width: 100%;
+    padding: var(--spacing);
+    border-radius: var(--calc-border-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+}
+
+/* -------------------------------------------------
+ * Display area
+ */
+#display {
+    background: var(--display-bg);
+    padding: var(--spacing);
+    font-size: var(--font-size-display);
+    text-align: right;
+    border-radius: var(--calc-border-radius);
+    overflow-x: auto; /* allow long numbers to scroll */
+    white-space: nowrap;
+    min-height: 3rem; /* ensure enough height */
+    box-sizing: border-box;
+}
+
+/* -------------------------------------------------
+ * Buttons grid
+ */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing);
+}
+
+/* -------------------------------------------------
+ * Individual button styling
+ */
+.btn {
+    background: var(--btn-bg);
+    color: var(--btn-text-color);
+    border: none;
+    border-radius: var(--btn-border-radius);
+    font-size: var(--font-size-btn);
+    padding: var(--spacing);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    user-select: none;
+}
+
+.btn:focus {
+    outline: 2px solid #555;
+    outline-offset: 2px;
+}
+
+.btn:hover {
+    background: #d5d5d5;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* -------------------------------------------------
+ * Special button colors
+ */
+button[data-value="C"] {
+    background: var(--btn-bg-clear);
+    color: var(--btn-text-color-clear);
+}
+
+button[data-value="="] {
+    background: var(--btn-bg-equals);
+    color: var(--btn-text-color-equals);
+}
+
+button[data-value="/"],
+button[data-value="*"],
+button[data-value="+"],
+button[data-value="-"] {
+    background: var(--btn-bg-operator);
+    color: var(--btn-text-color-operator);
+}
+
+/* -------------------------------------------------
+ * Responsive adjustments
+ */
+@media (max-width: 500px) {
+    .calculator {
+        max-width: 95%;
+        padding: calc(var(--spacing) * 0.8);
+    }
+
+    #display {
+        font-size: 2rem;
+        padding: calc(var(--spacing) * 0.8);
+    }
+
+    .btn {
+        font-size: 1.2rem;
+        padding: calc(var(--spacing) * 0.8);
+    }
+}

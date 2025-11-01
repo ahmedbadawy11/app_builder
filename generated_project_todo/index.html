@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Todo App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Simple Todo App</h1>
+  </header>
+
+  <section id="task-input" class="task-input">
+    <input type="text" id="new-task" placeholder="What needs to be done?" aria-label="New task" autocomplete="off" />
+    <button id="add-task-btn" aria-label="Add task">Add</button>
+  </section>
+
+  <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+  <footer id="filters" class="filters">
+    <button id="filter-all" aria-pressed="true">All</button>
+    <button id="filter-active" aria-pressed="false">Active</button>
+    <button id="filter-completed" aria-pressed="false">Completed</button>
+  </footer>
+
+  <p id="task-count" class="task-count"></p>
+
+  <div id="shortcut-hint" class="shortcut-hint">Press <strong>Enter</strong> to add, <strong>Esc</strong> to cancel edit.</div>
+</body>
+</html>
